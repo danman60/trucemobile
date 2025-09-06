@@ -1,0 +1,64 @@
+name: Create Builds
+
+on:
+  push:
+    branches: ['main']
+  tag:
+    pattern: 'v*'
+
+jobs:
+  build_android_preview:
+    type: build
+    params: 
+      platform: android
+      profile: preview
+    triggers:
+      - push:
+          branches: ['main']
+
+  build_ios_preview:
+    type: build
+    params: 
+      platform: ios 
+      profile: preview
+    triggers:
+      - push:
+          branches: ['main']
+
+  build_android_production:
+    type: build
+    params:
+      platform: android
+      profile: production
+    triggers:
+      - tag:
+          pattern: 'v*'
+
+  build_ios_production:
+    type: build
+    params:
+      platform: ios
+      profile: production
+    triggers:
+      - tag:
+          pattern: 'v*'
+
+  submit_android:
+    type: submit
+    depends_on: [build_android_production]
+    params:
+      platform: android
+      profile: production
+    triggers:
+      - tag:
+          pattern: 'v*'
+
+  submit_ios:
+    type: submit
+    depends_on: [build_ios_production]
+    params:
+      platform: ios
+      profile: production
+    triggers:
+      - tag:
+          pattern: 'v*'
