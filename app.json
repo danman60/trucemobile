@@ -36,6 +36,11 @@
     "plugins": [
       "expo-av"
     ],
-    "extra": {}
+    "extra": {
+      "eas": {
+        "projectId": "6282ad78-d472-4f2a-a7bd-4168ae264811"
+      }
+    },
+    "owner": "danman60"
   }
 }

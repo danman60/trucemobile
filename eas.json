@@ -30,7 +30,7 @@
     "production": {
       "android": {
         "image": "latest",
-        "buildType": "aab",
+        "buildType": "app-bundle",
         "gradleCommand": ":app:bundleRelease"
       },
       "ios": { 
